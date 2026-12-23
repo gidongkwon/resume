@@ -1,96 +1,102 @@
-#import "modules/date.typ": *
-#import "modules/entries.typ": *
-#import "modules/chips.typ": *
-#import "modules/template.typ": template
+// 이력서. modules/는 portfolio.typ에서만 씁니다.
+// 빌드: typst compile --font-path fonts resume.typ
+// 글꼴: 한글 마루부리(fonts/, OFL), 영문 Libertinus Serif(Typst 내장)
 
-#show: template.with("이력서 - 권기동", "권기동")
+#set document(title: "이력서 - 권기동", author: "권기동")
+#set page(paper: "a4", margin: (x: 1.7cm, top: 1.4cm, bottom: 1.3cm))
+#set text(font: ("Libertinus Serif", "MaruBuri"), 9.6pt, lang: "ko")
+#set par(leading: 0.7em, spacing: 0.75em)
+#set list(marker: [•], indent: 0.5em, body-indent: 0.55em, spacing: 0.88em)
+// 한글 단어 중간에서 줄이 바뀌지 않게 합니다.
+#show regex("\\S*[가-힣]\\S*"): it => box(it)
+// 한글이 영문보다 커 보여서 크기를 맞춥니다.
+#show regex("[가-힣]+"): set text(0.95em)
 
-#grid(
-  columns: (1fr, auto),
-  [
-    #text(24pt, weight: "bold")[권기동] Gidong Kwon
-  ],
-  table(
-    inset: 3pt,
-    rows: 2,
-    columns: 2,
-    column-gutter: 2em,
-    stroke: none,
-    [GitHub], [Email],
-    link("https://github.com/gidongkwon", `gidongkwon`), `lucidfext@gmail.com`,
-  ),
-)
-
-서비스를 사용할 때 사용자 입장에서는 어떤 생각을 하게 되는지, 사용자가 다른 요구사항을 기대하고 들어왔을 때 어떤 불편함이 생기는지 생각하고 개선하는 걸 즐깁니다. 이를 위한 효율적 UI 설계와 성능 최적화에 관심이 많습니다.
-
-= Work Experience
-#company-entry(
-  name: [Pensive],
-  team: [],
-  role: [Frontend Contractor (계약직)],
-  tech-stacks: (tech-stacks.react, tech-stacks.typescript, tech-stacks.tanstack-start, tech-stacks.firebase-rtdb),
-  date-from: datetime(year: 2025, month: 8, day: 19),
-  date-to: datetime(year: 2026, month: 4, day: 16),
-  summary: [실리콘밸리의 AI 교육 소프트웨어 스타트업 Pensive의 파트타임 프로그래머로서 React 기반 교육 SaaS 프런트엔드에서 평가·피드백·과제 관리 기능을 개발하며 복잡한 사용자 요구사항을 제품화했습니다.],
-)[
-  #work-detail(
-    title: [AI-native 개발 플로우 경험],
-    description: [작은 팀으로 많은 일을 하기 위하여 AI Agent를 적극적으로 활용했습니다. Codex와 Claude Code를 병행 사용하며, 기획, 개발, 리뷰에 모두 AI를 적극적으로 활용하였으며, Human-in-the-Loop가 매우 중요하다고 생각합니다. 최신 AI 사용 기법들을 빠르게 접하고 사용해보는 것을 반복하며, AI 개발 트렌드를 실시간으로 파악하고자 노력했습니다.],
-  )
-  #work-detail(
-    title: [튜토리얼 시스템 구축],
-    description: [재사용 가능한 온보딩 튜토리얼 시스템을 구축했습니다. state machine, anchor registry/provider, gating, analytics tracking, debug tooling, E2E 테스트를 포함한 재사용 가능한 온보딩 인프라를 설계했습니다.],
-  )
-  #work-detail(
-    title: [Annotation 고도화],
-    description: [annotation 기반 평가 경험을 고도화해 anchored feedback, annotation-rubric matching, emoji annotation, 접근성 및 포커스 관리 개선까지 구현하며 평가자 인터랙션의 정확도와 완성도를 높였습니다.],
-  )
-  #work-detail(
-    title: [DX 개선],
-    description: [React Compiler 도입과 대규모 UI/라우팅 코드 정비를 수행하고, TanStack Start·Partial SSR 전환 과정의 인증 상태 처리 및 사용자 플로우 안정화에 기여했습니다.],
-  )
+#show heading.where(level: 1): it => block(above: 1.35em, below: 0.75em, sticky: true)[
+  #text(11.5pt, weight: "bold", it.body)
+  #v(-0.75em)
+  #line(length: 100%, stroke: 0.5pt)
 ]
 
-#line(length: 100%, stroke: luma(90%))
-
-#company-entry(
-  name: [데브시스터즈],
-  team: [쿠키런 킹덤],
-  role: [클라이언트 엔지니어],
-  tech-stacks: (tech-stacks.unity, tech-stacks.csharp, tech-stacks.git, tech-stacks.spine),
-  date-from: datetime(year: 2018, month: 3, day: 5),
-  date-to: datetime(year: 2020, month: 10, day: 31),
-  summary: [쿠키런 킹덤의 전투 파트 구성원으로서 캐릭터의 스킬과 맵, 전투 시스템 관련 기능을 구현했습니다.],
-)[
-  #work-detail(
-    title: [캐릭터 스킬, 버프/디버프 시스템 개발],
-    description: [초기에는 기획안을 바탕으로 전투 시스템과 캐릭터의 스킬을 구현했으며, 이후 프로그래머를 통하지 않고 유연하게 실험을 진행할 수 있도록 엑셀 데이터를 기반으로 코딩하지 않고도 스킬을 구현할 수 있도록 하는 시스템의 토대를 구현했습니다.],
-  )
-  #work-detail(
-    title: [맵 이동 시스템 개발],
-    description: [여러 캐릭터가 실시간으로 대형을 바꾸어 줄지어 뛰어가고 점프하며, 전투가 끝나기 전에는 특정 영역의 맵이 반복되도록 하는 시스템을 구현했습니다.],
-  )
-  #work-detail(
-    title: [맵툴 개발],
-    description: [유니티 에디터 확장 API와 Odin Inspector 플러그인을 활용하여 외부 툴 대신 유니티 프로젝트 내에서 맵을 제작하고 편집할 수 있는 툴을 구현했습니다.],
-  )
+#let entry(name, period, role, note, body) = block(above: 1.3em)[
+  #block(sticky: true, below: 0.75em)[
+    #text(10.8pt, weight: "bold", name) #h(1fr) #period \
+    #role #h(1fr) #note
+  ]
+  #body
 ]
 
-#line(length: 100%, stroke: luma(90%))
+#let row(left, right) = block(spacing: 0.72em)[#left #h(1fr) #right]
+#let skill(label, items) = block(spacing: 0.72em, grid(columns: (2.6cm, 1fr), strong(label), items))
 
-= Community Engagement
-- 선린인터넷고등학교 해커톤, 경진대회 게임부문 심사위원 #h(0.5em) #display-year([2022 - 2024])
-- 컴공인의 밤 발표 - 게임업계 경험 #h(0.5em) #display-year([2023])
-- 컴퓨터공학과 게임개발 동아리 PLUM 유니티 스터디 리더 #h(0.5em) #display-year([2022, 2023])
-- #link("https://vivaldi.com/", [Vivaldi 브라우저]), #link("https://store.steampowered.com/app/287980/Mini_Metro/", [Mini Metro]) 한국어 번역 #h(0.5em) #display-year([2015, 2016])
+// ─────────────────────────────────────────────
 
-= Education
-#table(
-  columns: 2,
-  stroke: none,
-  display-range(datetime(year: 2016, month: 3, day: 1), datetime(year: 2025, month: 2, day: 21)),
-  [서울과학기술대학교 컴퓨터공학과 졸업],
+#align(center)[
+  #text(22pt, weight: "bold", tracking: 0.12em)[권기동]
+  #v(-0.6em)
+  Gidong Kwon #h(0.5em) | #h(0.5em)
+  #link("mailto:lucidfext@gmail.com")[lucidfext\@gmail.com] #h(0.5em) | #h(0.5em)
+  #link("https://github.com/gidongkwon")[github.com/gidongkwon]
+]
 
-  display-range(datetime(year: 2013, month: 3, day: 1), datetime(year: 2016, month: 2, day: 28)),
-  [선린인터넷고등학교 웹운영과 졸업],
-)
+= 경력
+
+#entry(
+  [Pensive],
+  [2025.08 – 2026.12],
+  [Software Engineer (프리랜서 계약)],
+  [대학용 AI 채점 서비스, 실리콘밸리 스타트업],
+)[
+  - OMR 채점 결과를 저장하는 데이터베이스 쿼리를 약 93% 줄임. 쿼리를 묶어 처리하고 중복 계산을 없애 서버 병목 해소
+  - 스캔한 손글씨 시험지가 채점을 거쳐 교수 검토로 이어지는 기능을 Python 서버부터 React 화면까지 설계하고 개발
+  - 네트워크가 끊겨도 학생이 쓰던 답안을 잃지 않게 함. 답안을 브라우저에 보관했다가 다시 연결되면 전송하는 자동 저장 구현
+  - 웹앱의 TanStack Start 전환을 맡아 서버 렌더링 도입. 이후 데이터 요청 구조를 바꿀 때 전후 결과를 자동으로 비교해 검증
+  - 교수가 답안 위에 바로 표시하며 채점하는 주석, 루브릭, 펜 입력 개발. 키보드 조작 범위를 넓혀 접근성 개선
+  - 손글씨로 답안지의 학생을 찾는 인식 모델을 정확도와 비용 기준으로 비교 평가해 교체할 모델 선정
+  - 팀의 반복 업무를 줄이는 AI 도구 두 가지 개발(고객 문의 답변 초안 작성, 푸시 전 코드 리뷰 점검)
+]
+
+#entry(
+  [데브시스터즈],
+  [2018.03 – 2020.10],
+  [클라이언트 엔지니어],
+  [쿠키런: 킹덤],
+)[
+  - Unity Cache Server를 구축해 엔지니어, 아트, 기획팀이 쓰는 프로젝트의 최초 로딩을 10분 이상에서 2분 이내로 단축
+  - 기획자가 프로그래머를 거치지 않고 엑셀 데이터로 캐릭터 스킬을 만들고 실험할 수 있는 시스템의 토대 구현
+  - Unity 에디터를 확장한 맵툴을 만들어 외부 툴 없이 프로젝트 안에서 맵을 제작하고 편집할 수 있게 함
+  - 전투 파트에서 캐릭터 스킬과 버프·디버프, 여러 캐릭터가 대형을 바꾸며 달리는 실시간 이동 시스템 개발
+]
+
+= 프로젝트
+
+#entry(
+  [aya.gg],
+  [2021.01 – 2024.01],
+  [프런트엔드 개발, UI/UX 디자인 (2인 팀)],
+  [게임 이터널 리턴 전적 검색·통계 사이트],
+)[
+  - 3년간 누적 활성 세션 약 236만 회를 기록한 서비스를 2인 팀으로 개발하고 운영. UI/UX 디자인 전체와 통계 차트를 제외한 프런트엔드 전체 담당
+  - 이터널 리턴 본 게임에 거의 같은 UX로 도입된 루트 시뮬레이터를 설계하고 개발. 원하는 아이템을 고르면 지역 방문 순서를 계산해 지도에 표시
+  - 첫 접속 FCP를 10초에서 1.5초 이내로 85% 이상 단축. 과도한 hydration 데이터를 없애고, CDN을 거치던 서버 간 통신을 직접 연결로 변경
+  - 지도 경로의 크기 동기화를 ResizeObserver 대신 SVG와 CSS transform으로 처리해 모바일 입력 지연과 화면 끊김 개선
+  - 프랑스 사용자의 메일을 계기로 프랑스어를 추가해 3개 언어로 서비스 확대
+]
+
+= 기술
+
+#skill[언어][TypeScript, Python, C\#]
+#skill[프런트엔드][React, TanStack Start, TanStack Query, Next.js, Jotai, Tailwind CSS, Radix UI]
+#skill[서버·인프라][FastAPI, PostgreSQL, Cloudflare Workers]
+#skill[게임][Unity, Spine]
+
+= 학력
+
+#row[*서울과학기술대학교* 컴퓨터공학과 졸업][2016.03 – 2025.02]
+#row[*선린인터넷고등학교* 웹운영과 졸업][2013.03 – 2016.02]
+
+= 활동
+
+#row[선린인터넷고등학교 해커톤·경진대회 게임 부문 심사위원][2022 – 2024]
+#row[컴공인의 밤 발표: 게임업계 경험][2023]
+#row[컴퓨터공학과 게임개발 동아리 PLUM 유니티 스터디 리더][2022, 2023]
